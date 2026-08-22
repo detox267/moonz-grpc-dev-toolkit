@@ -1,5 +1,5 @@
 Moonz Developer Integration Artifacts
-Developer kit version 0.7.1
+Developer kit version 0.7.2
 Geyser service version 0.7.0
 
 2fedb3dafcd9f61ea3cb93cc0ab5bba6bc26685eb989664bf0bb1d582ec7a33c  proto/geyser.proto

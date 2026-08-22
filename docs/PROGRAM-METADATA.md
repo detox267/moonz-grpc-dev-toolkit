@@ -54,6 +54,4 @@ Geyser service version:
 
 `moonz-program-geyser/0.7.0`
 
-Developer kit version:
-
-`0.6.1`
+Developer kit version: `0.7.2`
