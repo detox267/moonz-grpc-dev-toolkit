@@ -1,21 +1,21 @@
-# Moonz Node Example
+# Moonz Public gRPC Node Example
 
-Install:
+Connect to:
 
-npm ci
+grpc.moonz.fun:443
 
-Copy the environment template:
+Authentication: None
 
-cp ../../.env.example .env
+No API key or Moonz authentication token is required.
 
-No Moonz integration token is required.
+Install dependencies with npm ci.
 
-Test connection:
+Check connectivity with:
 
 node client.js --check
 
-Start live subscription:
+Start a live subscription with:
 
 node client.js
 
-Stop with Ctrl+C.
+Stop the live stream with Ctrl+C.

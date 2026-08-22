@@ -1,151 +1,91 @@
-# Moonz Geyser Integration Specification
+# Moonz gRPC Integration Specification
 
 ## Endpoint
 
 grpc.moonz.fun:443
 
-TLS is required.
+Transport: TLS and HTTP/2 gRPC
 
-Service:
+Service: geyser.Geyser
 
-geyser.Geyser
+Authentication: None
 
-## Program
+Access: Public
+
+## Network
+
+Solana Mainnet
+
+## Moonz Program
 
 DBc9SEQghiJUj52YPqTKk8R4CMRgagBxi2LU1yBbeMpk
 
-The Moonz server enforces this program scope.
+Moonz program scope is enforced server side.
 
 ## Commitment
 
-Only CONFIRMED commitment is currently accepted.
-
-## Transaction subscription
-
-A client may request a Moonz transaction stream using:
-
-vote: false
-
-failed: false
-
-account_include:
-
-DBc9SEQghiJUj52YPqTKk8R4CMRgagBxi2LU1yBbeMpk
-
-The service rejects requests attempting to subscribe to unrelated program activity.
-
-Unsupported transaction filters include:
-
-account_exclude
-
-account_required
-
-signature filtering
-
-vote: true
-
-failed: true
-
-non Moonz account_include values
-
-## Account subscription
-
-Program account updates use:
-
-owner:
-
-DBc9SEQghiJUj52YPqTKk8R4CMRgagBxi2LU1yBbeMpk
-
-Only accounts directly owned by the Moonz program are included.
-
-SPL Token accounts and token vaults are owned by the SPL Token Program and are not automatically included in this owner subscription.
-
-## Stream limits
-
-Maximum transaction filters per stream:
-
-1
-
-Maximum account filters per stream:
-
-1
-
-Maximum concurrent accepted streams per real client IP:
-
-5
-
-Global client limit:
-
-100
-
-Maximum gRPC message size:
-
-4 MiB
-
-Subscription handshake window:
-
-10 seconds
-
-## Heartbeats
-
-Accepted streams receive a Yellowstone compatible server ping approximately every 15 seconds.
-
-Clients may also send Subscribe ping messages and receive the corresponding pong.
+Only CONFIRMED is currently accepted.
 
 ## Supported RPCs
 
-Subscribe
+Geyser.Subscribe
 
-Ping
+Geyser.Ping
 
-GetVersion
+Geyser.GetVersion
 
-Other RPCs present in the protocol definition may return UNIMPLEMENTED.
+Other Yellowstone RPCs may return UNIMPLEMENTED.
 
-## Common gRPC errors
+## Transaction subscriptions
 
-PERMISSION_DENIED
+A stream may contain at most one transaction filter.
 
-The requested subscription is outside the permitted Moonz scope.
+Transactions are restricted to confirmed transactions involving the Moonz Program ID.
 
-PERMISSION_DENIED
+The service rejects attempts to subscribe to unrelated programs or broaden the permitted transaction scope.
 
-Requested subscription exceeds the permitted Moonz scope.
+Unsupported transaction filter features include account exclusions, required accounts, signature filtering, failed transactions and vote transactions.
 
-RESOURCE_EXHAUSTED
+## Account subscriptions
 
-Connection or stream limit reached.
+A stream may contain at most one account filter.
 
-UNIMPLEMENTED
+Accounts are restricted to accounts directly owned by the Moonz program.
 
-The requested RPC exists in the protobuf but is not implemented by Moonz.
+SPL Token accounts and vaults are owned by the SPL Token Program and are not part of this owner scoped account stream.
 
-## Canonical Moonz program metadata
+Individual account address filters, account data filters and account data slices are not currently supported.
 
-The exact verified Anchor IDL is included at:
+## Heartbeats
 
-`idl/aaped_launch.json`
+Accepted streams receive a Yellowstone compatible server heartbeat approximately every 15 seconds.
 
-Canonical instruction definitions and discriminators:
+Clients may send Subscribe ping requests and receive the corresponding pong.
 
-`docs/CANONICAL-INSTRUCTIONS.md`
+## Current limits
 
-Canonical event definitions and discriminators:
+5 simultaneous streams per real client IP
 
-`docs/CANONICAL-EVENTS.md`
+100 total service clients
 
-Moonz owned account definitions:
+10 second subscription handshake window
 
-`docs/PROGRAM-ACCOUNTS.md`
+4 MiB maximum gRPC message size
 
-PDA seed definitions:
+## PERMISSION_DENIED
 
-`docs/PDA-SEEDS.md`
+The requested subscription exceeds the permitted Moonz scope.
 
-Indexer reference:
+## RESOURCE_EXHAUSTED
 
-`docs/INDEXING-GUIDE.md`
+A per client or global service capacity limit has been reached.
 
-Verified source and executable information:
+## UNIMPLEMENTED
 
-`docs/PROGRAM-VERIFICATION.md`
+The requested RPC is not implemented by the Moonz bridge.
+
+## Compatibility note
+
+The Moonz endpoint is Yellowstone compatible but is not a validator native Geyser plugin.
+
+Account updates expose write_version = 0 because the current upstream account source does not provide validator native write version semantics.

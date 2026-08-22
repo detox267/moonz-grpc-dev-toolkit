@@ -1,6 +1,6 @@
 Moonz Developer Integration Artifacts
-Developer kit version 0.6.1
-Geyser service version 0.6.0
+Developer kit version 0.7.1
+Geyser service version 0.7.0
 
 2fedb3dafcd9f61ea3cb93cc0ab5bba6bc26685eb989664bf0bb1d582ec7a33c  proto/geyser.proto
 547e82681f26ce17347b25c7b91bb899d188bfb12f817b4d9b0c404f0ff80b22  proto/solana-storage.proto

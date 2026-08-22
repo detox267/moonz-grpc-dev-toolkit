@@ -1,22 +1,42 @@
 # Security and Operational Limits
 
-## Authentication
+## Public access
 
-The Moonz gRPC endpoint is publicly accessible and requires no authentication token.
+The Moonz gRPC endpoint is publicly accessible.
 
-Treat the token as a credential.
+No API key, access token or Moonz authentication credential is required.
 
-Do not commit it to Git.
+Public access does not remove the server side Moonz scope restrictions.
 
-Do not put it into frontend JavaScript.
+## Moonz scope enforcement
 
-Do not include it in URLs.
+Transaction subscriptions are restricted to confirmed transactions involving the Moonz program:
+
+DBc9SEQghiJUj52YPqTKk8R4CMRgagBxi2LU1yBbeMpk
+
+Account subscriptions are restricted to accounts directly owned by the Moonz program.
+
+Requests outside the permitted Moonz scope are rejected.
+
+## Current service limits
+
+5 simultaneous streams per real client IP
+
+100 total service clients
+
+10 second subscription handshake window
+
+4 MiB maximum gRPC message size
+
+Approximately 15 second server heartbeat
+
+Confirmed commitment only
 
 ## Reconnection
 
-Use bounded exponential backoff.
+Clients should use bounded exponential backoff.
 
-Recommended starting pattern:
+A reasonable progression is:
 
 1 second
 
@@ -30,28 +50,16 @@ Recommended starting pattern:
 
 30 seconds maximum
 
-Add jitter for multiple workers.
+Add jitter when operating multiple workers.
 
-## Connection limits
+## PERMISSION_DENIED
 
-Current preview controls include:
+This means the requested subscription exceeds the permitted Moonz scope.
 
-5 simultaneous streams per real client IP
+Do not continuously retry an unchanged invalid filter.
 
-100 total service clients
+## RESOURCE_EXHAUSTED
 
-10 second subscription handshake window
+This means a stream or service capacity limit has been reached.
 
-4 MiB maximum gRPC message size
-
-approximately 15 second server heartbeat
-
-These are operational limits and may change as Moonz capacity changes.
-
-## Invalid authentication
-
-Do not continuously retry a subscription filter that returns PERMISSION_DENIED.
-
-## Invalid scope
-
-Do not continuously retry an unchanged filter that returns PERMISSION_DENIED.
+Back off before reconnecting.
