@@ -104,9 +104,9 @@ Other RPCs present in the protocol definition may return UNIMPLEMENTED.
 
 ## Common gRPC errors
 
-UNAUTHENTICATED
+PERMISSION_DENIED
 
-Missing or invalid x-token.
+The requested subscription is outside the permitted Moonz scope.
 
 PERMISSION_DENIED
 

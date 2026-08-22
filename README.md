@@ -28,14 +28,13 @@ CONFIRMED
 
 Current service version:
 
-moonz-program-geyser/0.6.0
+moonz-program-geyser/0.7.0
 
 ## Authentication
 
-The current integration preview requires an x-token gRPC metadata value.
+None.
 
-Do not place tokens in source code, URLs, browser applications, logs, screenshots or public repositories.
-
+The Moonz gRPC endpoint is publicly accessible and does not require an API key, access token or Moonz authentication credential.
 ## Supported functionality
 
 Moonz currently supports:
@@ -74,7 +73,7 @@ Then create:
 
 .env
 
-from the supplied .env.example and add the integration token issued by Moonz.
+from the supplied .env.example. No authentication token is required.
 
 Connection test:
 
@@ -153,3 +152,5 @@ Bundled Yellowstone protocol definitions have separate upstream attribution docu
 
 * `THIRD-PARTY-NOTICES.md`
 * `licenses/Apache-2.0-Yellowstone.txt`
+
+No API key or Moonz authentication token is required.

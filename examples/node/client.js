@@ -16,20 +16,9 @@ const ENDPOINT =
   process.env.MOONZ_GEYSER_ENDPOINT ||
   "grpc.moonz.fun:443";
 
-const TOKEN =
-  process.env.MOONZ_GEYSER_TOKEN;
-
 const PROGRAM_ID =
   process.env.MOONZ_PROGRAM_ID ||
   "DBc9SEQghiJUj52YPqTKk8R4CMRgagBxi2LU1yBbeMpk";
-
-if (!TOKEN) {
-  console.error(
-    "MOONZ_GEYSER_TOKEN is required."
-  );
-
-  process.exit(1);
-}
 
 const protoDir =
   path.resolve(
@@ -83,15 +72,7 @@ const client =
   );
 
 function metadata() {
-  const md =
-    new grpc.Metadata();
-
-  md.set(
-    "x-token",
-    TOKEN
-  );
-
-  return md;
+  return new grpc.Metadata();
 }
 
 function getVersion() {

@@ -1,6 +1,6 @@
 {
   "name": "moonz-geyser-example",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "private": true,
   "description": "Moonz Yellowstone compatible gRPC integration example",
   "type": "commonjs",

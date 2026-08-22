@@ -2,7 +2,7 @@
 
 ## Authentication
 
-Current access requires an x-token gRPC metadata value.
+The Moonz gRPC endpoint is publicly accessible and requires no authentication token.
 
 Treat the token as a credential.
 
@@ -50,7 +50,7 @@ These are operational limits and may change as Moonz capacity changes.
 
 ## Invalid authentication
 
-Do not continuously retry an x-token that returns UNAUTHENTICATED.
+Do not continuously retry a subscription filter that returns PERMISSION_DENIED.
 
 ## Invalid scope
 

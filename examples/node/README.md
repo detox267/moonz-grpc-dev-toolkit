@@ -8,7 +8,7 @@ Copy the environment template:
 
 cp ../../.env.example .env
 
-Set the Moonz integration token in .env.
+No Moonz integration token is required.
 
 Test connection:
 

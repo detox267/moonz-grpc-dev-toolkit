@@ -52,7 +52,7 @@ Developer stream endpoint:
 
 Geyser service version:
 
-`moonz-program-geyser/0.6.0`
+`moonz-program-geyser/0.7.0`
 
 Developer kit version:
 
