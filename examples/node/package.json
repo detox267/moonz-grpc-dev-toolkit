@@ -1,0 +1,17 @@
+{
+  "name": "moonz-geyser-example",
+  "version": "0.6.3",
+  "private": true,
+  "description": "Moonz Yellowstone compatible gRPC integration example",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node client.js --check",
+    "start": "node client.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "1.14.4",
+    "@grpc/proto-loader": "0.8.1",
+    "protobufjs": "7.6.5"
+  },
+  "license": "Apache-2.0"
+}

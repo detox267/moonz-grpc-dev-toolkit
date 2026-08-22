@@ -1,0 +1,15 @@
+Moonz Geyser Developer Integration Kit
+Copyright 2026 Moonz
+
+Moonz authored files in this developer integration kit are licensed
+under the Apache License, Version 2.0.
+
+See LICENSE for the full license text.
+
+This package also contains third party Yellowstone gRPC protocol
+definitions. Their licensing and attribution are documented separately
+in THIRD-PARTY-NOTICES.md and licenses/Apache-2.0-Yellowstone.txt.
+
+The Moonz Solana program source and deployed program are separate from
+this developer integration kit. Inclusion of the Moonz Anchor IDL in
+this kit is for protocol integration and indexing purposes.
