@@ -84,7 +84,7 @@ All instruction, event and account discriminators were independently recalculate
 
 The deployed program security.txt contains the historical source URL:
 
-`https://github.com/detox267/aaped-launch`
+`https://github.com/detox267/moonz-launchpad`
 
 and source revision:
 
